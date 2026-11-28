@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis, type TooltipProps } from 'recharts';
 import { useIsMobile } from '../../ui/use-mobile';
-import { activityHeadline } from '../../../lib/groupChartsCopy';
+import { activityHeadline, busiestDay } from '../../../lib/groupChartsCopy';
 import type { AnalyticsRange } from '../../../types/analytics';
 
 // Format date in UTC to avoid timezone issues with daily buckets
@@ -95,15 +95,18 @@ export default function ActivityWave({ data, mode, range }: ActivityWaveProps) {
         }));
     }, [isMobile, chartData]);
 
+    // The chart plots what the mode counts: songs shared, or shares, listens and likes.
+    const plotted = mode === 'shares' ? 'shares' : 'activity';
+
     const mobileMaxActivity = useMemo(
-        () => mobileChartData.reduce((max, d) => Math.max(max, d.activity), 0),
-        [mobileChartData]
+        () => mobileChartData.reduce((max, d) => Math.max(max, d[plotted]), 0),
+        [mobileChartData, plotted]
     );
 
     const maxActivity = useMemo(() => {
         if (!chartData?.length) return 0;
-        return chartData.reduce((max, d) => Math.max(max, Number(d.activity) || 0), 0);
-    }, [chartData]);
+        return chartData.reduce((max, d) => Math.max(max, Number(d[plotted]) || 0), 0);
+    }, [chartData, plotted]);
 
     const totalShares = useMemo(() => {
         if (!chartData?.length) return 0;
@@ -115,18 +118,17 @@ export default function ActivityWave({ data, mode, range }: ActivityWaveProps) {
         return chartData.reduce((sum, d) => sum + (Number(d.activity) || 0), 0);
     }, [chartData]);
 
-    const peakDay = useMemo(() => {
-        if (!chartData?.length) return null;
-        return chartData.reduce((peak, current) => {
-            return (current.activity > peak.activity) ? current : peak;
-        }, chartData[0]);
-    }, [chartData]);
+    // Counted like the headline: songs shared in Shares mode, everything in Engagement mode.
+    const peakLabel = useMemo(() => {
+        const ts = busiestDay(chartData, mode);
+        return ts === null ? null : formatDateUTC(new Date(ts), 'MMM d');
+    }, [chartData, mode]);
 
     const headline = activityHeadline(
         {
             shares: totalShares,
             activity: totalNoise,
-            peakDay: peakDay && peakDay.activity > 0 ? formatDateUTC(new Date(peakDay.ts), 'MMM d') : null,
+            peakDay: peakLabel,
         },
         mode,
         range
@@ -155,11 +157,11 @@ export default function ActivityWave({ data, mode, range }: ActivityWaveProps) {
                             />
                             <YAxis hide />
                             <Tooltip content={<CustomTooltip />} cursor={{ fill: 'var(--selected)' }} />
-                            <Bar dataKey="activity" radius={[4, 4, 0, 0]} maxBarSize={24}>
+                            <Bar dataKey={plotted} radius={[4, 4, 0, 0]} maxBarSize={24}>
                                 {mobileChartData.map((entry) => (
                                     <Cell
                                         key={entry.ts}
-                                        fill={entry.activity === mobileMaxActivity ? 'var(--text)' : 'var(--text-quiet)'}
+                                        fill={entry[plotted] === mobileMaxActivity ? 'var(--text)' : 'var(--text-quiet)'}
                                     />
                                 ))}
                             </Bar>
@@ -195,7 +197,7 @@ export default function ActivityWave({ data, mode, range }: ActivityWaveProps) {
                             <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'var(--line)', strokeWidth: 1 }} />
                             <Area
                                 type="monotone"
-                                dataKey="activity"
+                                dataKey={plotted}
                                 stroke="var(--text)"
                                 fill="var(--text)"
                                 fillOpacity={0.1}
@@ -232,14 +234,15 @@ export default function ActivityWave({ data, mode, range }: ActivityWaveProps) {
                     <dd className="mt-auto font-display text-2xl font-semibold text-foreground">{totalShares}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                    <dt className="text-xs text-soft">Shares, listens and likes</dt>
+                    {/* In Shares mode a day's activity also counts later listens and likes on that day's shares */}
+                    <dt className="text-xs text-soft">{mode === 'shares' ? 'Shares, plus their listens and likes' : 'Shares, listens and likes'}</dt>
                     <dd className="mt-auto font-display text-2xl font-semibold text-foreground">{totalNoise}</dd>
                 </div>
-                {peakDay && peakDay.activity > 0 && (
+                {peakLabel && (
                     <div className="flex flex-col gap-0.5">
                         <dt className="text-xs text-soft">Busiest day</dt>
                         <dd className="mt-auto font-display text-2xl font-semibold text-foreground">
-                            {formatDateUTC(new Date(peakDay.ts), 'MMM d')}
+                            {peakLabel}
                         </dd>
                     </div>
                 )}

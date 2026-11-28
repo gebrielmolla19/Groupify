@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activityHeadline, superlativeHeadline, superlativeValue, tasteHeadline } from './groupChartsCopy';
+import { activityHeadline, busiestDay, superlativeHeadline, superlativeValue, tasteHeadline } from './groupChartsCopy';
 import type { TasteGravityResponse } from '../types/analytics';
 
 describe('activityHeadline', () => {
@@ -30,6 +30,27 @@ describe('activityHeadline', () => {
     expect(activityHeadline({ shares: 0, activity: 0, peakDay: null }, 'engagement', 'all')).toBe(
       'No shares, listens or likes yet.'
     );
+  });
+});
+
+describe('busiestDay', () => {
+  // Mon: 1 share that later drew many listens and likes. Tue: 5 shares, no reactions.
+  const days = [
+    { ts: 1, shares: 1, activity: 11 },
+    { ts: 2, shares: 5, activity: 5 },
+  ];
+
+  it('picks the day with the most songs shared in Shares mode', () => {
+    expect(busiestDay(days, 'shares')).toBe(2);
+  });
+
+  it('picks the day with the most shares, listens and likes in Engagement mode', () => {
+    expect(busiestDay(days, 'engagement')).toBe(1);
+  });
+
+  it('has no busiest day when nothing happened', () => {
+    expect(busiestDay([{ ts: 1, shares: 0, activity: 0 }], 'shares')).toBeNull();
+    expect(busiestDay([], 'engagement')).toBeNull();
   });
 });
 

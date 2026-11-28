@@ -26,6 +26,21 @@ export function activityHeadline(
   return totals.peakDay ? `${what} The busiest day was ${totals.peakDay}.` : what;
 }
 
+/**
+ * The busiest day's timestamp, measured the way the headline counts: songs
+ * shared in Shares mode (a day's `activity` there also includes later listens
+ * and likes on its shares), shares, listens and likes in Engagement mode.
+ */
+export function busiestDay(
+  days: { ts: number; shares: number; activity: number }[],
+  mode: 'shares' | 'engagement'
+): number | null {
+  const measure = (d: { shares: number; activity: number }) => (mode === 'shares' ? d.shares : d.activity);
+  let best: { ts: number; shares: number; activity: number } | null = null;
+  for (const day of days) if (!best || measure(day) > measure(best)) best = day;
+  return best && measure(best) > 0 ? best.ts : null;
+}
+
 // D3's force simulation replaces a link's ends with the node objects.
 type LinkEnd = string | { id: string };
 const endId = (end: LinkEnd) => (typeof end === 'string' ? end : end.id);
