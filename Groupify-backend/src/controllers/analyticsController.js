@@ -369,7 +369,7 @@ class AnalyticsController {
 
   /**
    * "The songs" in Group Dynamics: each share's listens by member.
-   * GET /api/v1/analytics/:id/songs?range=30d&share=<shareId>
+   * GET /api/v1/analytics/:id/song-journey?range=30d&share=<shareId>
    * `share` stays in the answer even when it's older than the period.
    */
   static async getSongs(req, res, next) {

@@ -56,8 +56,8 @@ router.get('/:id/songs', authMiddleware, (req, res, next) => {
   next();
 }, isGroupMember, AnalyticsController.getSongsSummary);
 
-// The songs: each share's listens by member, for the song picker and journey
-router.get('/:id/songs', authMiddleware, (req, res, next) => {
+// The song journey: each share's listens by member, for the song picker
+router.get('/:id/song-journey', authMiddleware, (req, res, next) => {
   req.params.groupId = req.params.id;
   next();
 }, isGroupMember, AnalyticsController.getSongs);

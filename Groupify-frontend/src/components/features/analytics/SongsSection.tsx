@@ -277,7 +277,7 @@ export default function SongsSection({ groupId, range }: { groupId: string; rang
           </div>
         </div>
       ) : isLoading && !data ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading the songs">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading the song journey">
           <Skeleton className="h-64 rounded-2xl" />
           <Skeleton className="h-64 rounded-2xl" />
         </div>

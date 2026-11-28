@@ -9,7 +9,7 @@ const sections = {
   'Listener Reflex': ['/listener-reflex', 'range'],
   'Taste Gravity': ['/taste-gravity', 'timeRange'],
   You: ['/you', 'range'],
-  'The songs': ['/songs', 'range'],
+  'Song journey': ['/song-journey', 'range'],
 } as const;
 
 /** The period each section last asked for. */

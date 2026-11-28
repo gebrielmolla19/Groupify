@@ -354,7 +354,7 @@ describe('Analytics Routes', () => {
     });
   });
 
-  describe('GET /api/v1/analytics/:id/songs', () => {
+  describe('GET /api/v1/analytics/:id/song-journey', () => {
     const DAY = 24 * 60 * 60 * 1000;
 
     async function sampleGroup() {
@@ -386,7 +386,7 @@ describe('Analytics Routes', () => {
       const { me, friend, token, group, recent } = await sampleGroup();
 
       const res = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${token}`)
         .query({ range: '30d' });
 
@@ -410,7 +410,7 @@ describe('Analytics Routes', () => {
       const { token, group, old } = await sampleGroup();
 
       const res = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${token}`)
         .query({ range: '7d', share: old._id.toString() });
 
@@ -430,7 +430,7 @@ describe('Analytics Routes', () => {
       });
 
       const res = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${token}`)
         .query({ share: stranger._id.toString() });
 
@@ -442,7 +442,7 @@ describe('Analytics Routes', () => {
       const { token: otherToken } = await createUserAndToken();
 
       const res = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${otherToken}`);
 
       expect(res.statusCode).toBe(403);
@@ -453,11 +453,11 @@ describe('Analytics Routes', () => {
       const group = await createGroup(user._id);
 
       const badRange = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${token}`)
         .query({ range: '24h' });
       const badShare = await request(app)
-        .get(`/api/v1/analytics/${group._id}/songs`)
+        .get(`/api/v1/analytics/${group._id}/song-journey`)
         .set('Authorization', `Bearer ${token}`)
         .query({ share: 'not-an-id' });
 

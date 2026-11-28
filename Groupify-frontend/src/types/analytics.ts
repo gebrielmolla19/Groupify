@@ -180,7 +180,7 @@ export interface SongSummary {
   spreadMs: number | null;
 }
 
-/** GET /analytics/:groupId/songs */
+/** GET /analytics/:groupId/song-journey */
 export interface SongsResponse {
   range: SongsRange;
   viewerId: string;
