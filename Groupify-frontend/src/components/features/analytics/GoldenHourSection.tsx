@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Skeleton } from "../../ui/skeleton";
 import { Button } from "../../ui/button";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
-import { eyebrow } from "../profile/SettingsSection";
 import { useGoldenHour } from "../../../hooks/useGoldenHour";
 import {
   WEEKDAYS,
@@ -17,6 +16,7 @@ import {
   type GoldenHourMode,
 } from "../../../lib/goldenHour";
 import type { GoldenHour, GoldenHourRange } from "../../../types/analytics";
+import { partHeading } from "./partHeading";
 
 const MODES: { value: GoldenHourMode; label: string }[] = [
   { value: "both", label: "Both" },
@@ -192,7 +192,7 @@ export default function GoldenHourSection({ groupId, range }: { groupId: string;
 
   return (
     <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="golden-hour-heading" data-tour="analytics-golden-hour">
-      <h2 id="golden-hour-heading" className={`${eyebrow} px-2`}>Golden hour</h2>
+      <h3 id="golden-hour-heading" className={partHeading}>Golden hour</h3>
 
       {error ? (
         <div className={`${card} items-start`} role="alert">

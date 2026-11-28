@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Skeleton } from "../../ui/skeleton";
 import { Button } from "../../ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
@@ -194,9 +194,18 @@ function BetweenSkeleton() {
 /**
  * Group Dynamics, under "You": how the viewer and each other member like and
  * listen to each other's shares. Iris marks the viewer, as everywhere. The
- * period comes from the page's shared control.
+ * period comes from the page's shared control. `children` go after the pair
+ * cards, inside the section (the page puts Taste Gravity there).
  */
-export default function BetweenYouSection({ groupId, range }: { groupId: string; range: ViewerSummaryRange }) {
+export default function BetweenYouSection({
+  groupId,
+  range,
+  children,
+}: {
+  groupId: string;
+  range: ViewerSummaryRange;
+  children?: ReactNode;
+}) {
   const [memberId, setMemberId] = useState<string | undefined>(undefined);
   const { data, isLoading, error, errorStatus, refetch } = useBetweenYou(groupId, range, memberId);
 
@@ -232,6 +241,8 @@ export default function BetweenYouSection({ groupId, range }: { groupId: string;
       ) : data ? (
         <BetweenCards data={data} onPick={setMemberId} busy={isLoading} />
       ) : null}
+
+      {children}
     </section>
   );
 }

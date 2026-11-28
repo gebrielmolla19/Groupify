@@ -61,3 +61,21 @@ for (const size of [{ width: 375, height: 812 }, { width: 1280, height: 800 }]) 
     await expect.poll(() => everySectionAsked(asked, '7d')).toEqual(expected('7d'));
   });
 }
+
+// #56: the page is four sections, each with a part-by-part outline under it.
+test('Group Dynamics is grouped into You, Between you, The songs and The group', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await openSampleFeed(page, { theme: 'dark' });
+  await page.goto('/groups/g1/analytics');
+  await expect(page.getByRole('heading', { name: 'Group Dynamics' })).toBeVisible({ timeout: 20000 });
+
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['You', 'Between you', 'The songs', 'The group']);
+  await expect(page.getByRole('region', { name: 'Between you' }).getByRole('heading', { name: 'Taste gravity', level: 3 })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'The group' }).getByRole('heading', { level: 3 })).toHaveText([
+    'Resonance frequency',
+    'Golden hour',
+    'Listener reflex',
+    'Hall of fame',
+  ]);
+});

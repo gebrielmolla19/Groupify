@@ -202,9 +202,9 @@ export default function ListenerReflexCard({ groupId, range }: ListenerReflexCar
   return (
     <div className={cn(card, 'grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center', isLoading && 'opacity-70')}>
       <div className="flex flex-col gap-3">
-        <h3 className="font-display text-2xl font-semibold text-foreground md:text-3xl">
+        <p className="font-display text-2xl font-semibold text-foreground md:text-3xl">
           {rows.length < 2 ? 'Better with company' : reflexHeadline(rows, shownMode)}
-        </h3>
+        </p>
         <p className="text-sm text-soft">
           {rows.length < 2
             ? 'Listener Reflex compares members, so it needs at least two. Invite someone to the group.'
