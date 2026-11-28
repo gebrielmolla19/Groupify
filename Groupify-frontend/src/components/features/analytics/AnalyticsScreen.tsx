@@ -9,6 +9,7 @@ import TasteGravity from "./TasteGravity";
 import YouSection from "./YouSection";
 import AnalyticsRangeControl from "./AnalyticsRangeControl";
 import BetweenYouSection from "./BetweenYouSection";
+import SleepingOnSection from "./SleepingOnSection";
 import { Sparkles, Activity, ArrowLeft, Zap } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useGroups } from "../../../hooks/useGroups";
@@ -116,6 +117,8 @@ export default function AnalyticsScreen() {
         <YouSection groupId={groupId} range={range} />
 
         <BetweenYouSection groupId={groupId} range={range} />
+
+        <SleepingOnSection groupId={groupId} range={range} />
 
         {/* Resonance Frequency */}
         <div className="flex flex-col gap-3 md:gap-4" data-tour="analytics-resonance">
