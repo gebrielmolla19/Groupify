@@ -9,6 +9,7 @@ import TasteGravity from "./TasteGravity";
 import YouSection from "./YouSection";
 import AnalyticsRangeControl from "./AnalyticsRangeControl";
 import BetweenYouSection from "./BetweenYouSection";
+import SleepingOnSection from "./SleepingOnSection";
 import { Activity, ArrowLeft, Zap } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 import { eyebrow } from "../profile/SettingsSection";
@@ -136,6 +137,8 @@ export default function AnalyticsScreen() {
         <YouSection groupId={groupId} range={range} />
 
         <BetweenYouSection groupId={groupId} range={range} />
+
+        <SleepingOnSection groupId={groupId} range={range} />
 
         {/* Resonance Frequency */}
         <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="resonance-heading" data-tour="analytics-resonance">
