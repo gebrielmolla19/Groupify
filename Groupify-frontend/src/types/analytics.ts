@@ -152,3 +152,61 @@ export interface BetweenYou {
   /** Whose shares the viewer likes at the highest rate; several members when level. */
   tastemaker: { members: string[]; liked: number; shares: number } | null;
 }
+
+/** Periods "The songs" in Group Dynamics covers: the page's shared range. */
+export type SongsRange = AnalyticsRange;
+
+/** A current member of the group, as "The songs" names them. */
+export interface SongsMember {
+  id: string;
+  displayName: string;
+  profileImage: string | null;
+}
+
+/** One share, with how long after it was shared each member listened. */
+export interface SongSummary {
+  shareId: string;
+  trackName: string;
+  artistName: string;
+  trackImage: string | null;
+  /** The member who shared it; null for a former member. */
+  sharedBy: string | null;
+  sharedAt: string;
+  /** Current members other than the sharer. */
+  audience: number;
+  /** Listens from the audience, earliest first. */
+  listens: { memberId: string; afterMs: number }[];
+  /** Time to the last listen once the whole audience has listened; null until then. */
+  spreadMs: number | null;
+}
+
+/** GET /analytics/:groupId/song-journey */
+export interface SongsResponse {
+  range: SongsRange;
+  viewerId: string;
+  members: SongsMember[];
+  /** Newest first. */
+  songs: SongSummary[];
+}
+
+export type GoldenHourRange = AnalyticsRange;
+
+/** One 4-hour band of the viewer's day, e.g. evening 16–20. */
+export interface TimeOfDayBucket {
+  id: string;
+  label: string;
+  startHour: number;
+  endHour: number;
+}
+
+/** GET /analytics/:groupId/golden-hour: when in the week the group is active. */
+export interface GoldenHour {
+  range: GoldenHourRange;
+  buckets: TimeOfDayBucket[];
+  /** 7 rows (Monday first) by one column per bucket, in the viewer's time zone. */
+  shares: number[][];
+  listens: number[][];
+  totals: { shares: number; listens: number };
+  /** Consecutive days with a share or listen: running now, longest in the period, ever. */
+  streak: { current: number; longest: number; record: number };
+}

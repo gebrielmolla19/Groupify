@@ -7,7 +7,9 @@ import { API_BASE_URL } from './config';
 import { ApiError, SPOTIFY_REAUTH_REQUIRED, SPOTIFY_REAUTH_EVENT } from './apiError';
 import { User, SpotifyDevice, Group, Share, Invite, UserStats, GroupSettings, SpotifyTrack, ListenerReflexData, NotificationPreferences, UnheardShares } from '../types';
 import { AnalyticsRange, BetweenYou, TasteGravityResponse, ViewerSummary, ViewerSummaryRange } from '../types/analytics';
+import type { SongsRange, SongsResponse } from '../types/analytics';
 import type { SongsSummary } from '../types/analytics';
+import type { GoldenHour, GoldenHourRange } from '../types/analytics';
 import { logger } from '../utils/logger';
 
 const TOKEN_STORAGE_KEY = 'groupify_token';
@@ -1231,6 +1233,47 @@ export const getSongsSummary = async (
 
   if (!data.success) {
     throw new Error(data.message || 'Failed to fetch the songs');
+  }
+
+  return data.data;
+};
+
+/**
+ * "The songs" in Group Dynamics: each share in the period with its listens.
+ * @param shareId - a share to include even when it's older than the period
+ */
+export const getSongs = async (
+  groupId: string,
+  range: SongsRange,
+  shareId: string | null
+): Promise<SongsResponse> => {
+  const params = new URLSearchParams({ range });
+  if (shareId) params.set('share', shareId);
+  const response = await fetchWithAuth(`/analytics/${groupId}/song-journey?${params}`);
+  const data = await response.json();
+
+  if (!data.success) {
+    throw new Error(data.message || 'Failed to fetch the songs');
+  }
+
+  return data.data;
+};
+
+/**
+ * Golden hour and group streak in Group Dynamics.
+ * @param timeZone - IANA zone the weekdays, hours and days are counted in
+ */
+export const getGoldenHour = async (
+  groupId: string,
+  range: GoldenHourRange,
+  timeZone: string
+): Promise<GoldenHour> => {
+  const params = new URLSearchParams({ range, tz: timeZone });
+  const response = await fetchWithAuth(`/analytics/${groupId}/golden-hour?${params}`);
+  const data = await response.json();
+
+  if (!data.success) {
+    throw new Error(data.message || 'Failed to fetch golden hour');
   }
 
   return data.data;

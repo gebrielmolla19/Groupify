@@ -10,6 +10,8 @@ import YouSection from "./YouSection";
 import AnalyticsRangeControl from "./AnalyticsRangeControl";
 import BetweenYouSection from "./BetweenYouSection";
 import SleepingOnSection from "./SleepingOnSection";
+import SongsSection from "./SongsSection";
+import GoldenHourSection from "./GoldenHourSection";
 import { Activity, ArrowLeft, Zap } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 import { eyebrow } from "../profile/SettingsSection";
@@ -138,6 +140,8 @@ export default function AnalyticsScreen() {
 
         <BetweenYouSection groupId={groupId} range={range} />
 
+        <SongsSection groupId={groupId} range={range} />
+
         <SleepingOnSection groupId={groupId} range={range} />
 
         {/* Resonance Frequency */}
@@ -177,6 +181,9 @@ export default function AnalyticsScreen() {
             )}
           </div>
         </section>
+
+        {/* Golden hour and group streak */}
+        <GoldenHourSection groupId={groupId} range={range} />
 
         {/* Listener Reflex Section */}
         <div className="space-y-4 md:space-y-6 pt-4 md:pt-6 border-t border-border/50" data-tour="analytics-reflex">
