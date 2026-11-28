@@ -327,7 +327,5 @@ module.exports = {
   summarizeViewer,
   getViewerSummary,
   isValidTimeZone,
-  windowFor,
-  inWindow,
   longestDayRun
 };
