@@ -16,6 +16,7 @@ import {
   type GoldenHourMode,
 } from "../../../lib/goldenHour";
 import type { GoldenHour, GoldenHourRange } from "../../../types/analytics";
+import { partHeading } from "./partHeading";
 
 const MODES: { value: GoldenHourMode; label: string }[] = [
   { value: "both", label: "Both" },
@@ -191,7 +192,7 @@ export default function GoldenHourSection({ groupId, range }: { groupId: string;
 
   return (
     <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="golden-hour-heading" data-tour="analytics-golden-hour">
-      <h3 id="golden-hour-heading" className="px-2 text-sm font-medium text-soft">Golden hour</h3>
+      <h3 id="golden-hour-heading" className={partHeading}>Golden hour</h3>
 
       {error ? (
         <div className={`${card} items-start`} role="alert">

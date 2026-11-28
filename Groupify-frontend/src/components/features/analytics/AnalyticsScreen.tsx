@@ -15,6 +15,7 @@ import GoldenHourSection from "./GoldenHourSection";
 import { Activity, ArrowLeft } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 import { eyebrow } from "../profile/SettingsSection";
+import { partHeading, partHeadingText } from "./partHeading";
 import { useUser } from "../../../contexts/UserContext";
 import type { SuperlativeKind } from "../../../lib/groupChartsCopy";
 import { useParams, useNavigate } from "react-router-dom";
@@ -24,8 +25,6 @@ import { useAnalyticsRange } from "../../../hooks/useAnalyticsRange";
 
 // The "You" section's card, for every group section on the page.
 const card = "rounded-2xl border border-hair bg-raised p-4 md:p-5";
-// The name of one part of a section, under its eyebrow (Golden hour has its own).
-const subheading = "text-sm font-medium text-soft";
 
 const HALL_OF_FAME: { kind: SuperlativeKind; title: string }[] = [
   { kind: "trendsetter", title: "Trendsetter" },
@@ -142,7 +141,7 @@ export default function AnalyticsScreen() {
 
         <BetweenYouSection groupId={groupId} range={range}>
           <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="taste-heading" data-tour="analytics-taste">
-            <h3 id="taste-heading" className={`${subheading} flex min-h-11 items-center px-2`}>Taste gravity</h3>
+            <h3 id="taste-heading" className={partHeading}>Taste gravity</h3>
             <TasteGravity groupId={groupId || ''} range={range} viewerId={user?._id} />
           </section>
         </BetweenYouSection>
@@ -159,7 +158,7 @@ export default function AnalyticsScreen() {
 
           <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="resonance-heading" data-tour="analytics-resonance">
             <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 px-2">
-              <h3 id="resonance-heading" className={subheading}>Resonance frequency</h3>
+              <h3 id="resonance-heading" className={partHeadingText}>Resonance frequency</h3>
               <ToggleGroup
                 type="single"
                 value={activityMode}
@@ -197,12 +196,12 @@ export default function AnalyticsScreen() {
           <GoldenHourSection groupId={groupId} range={range} />
 
           <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="reflex-heading" data-tour="analytics-reflex">
-            <h3 id="reflex-heading" className={`${subheading} flex min-h-11 items-center px-2`}>Listener reflex</h3>
+            <h3 id="reflex-heading" className={partHeading}>Listener reflex</h3>
             <ListenerReflexCard groupId={groupId || ''} range={range} />
           </section>
 
           <section className="flex flex-col gap-3 md:gap-4" aria-labelledby="hall-of-fame-heading" data-tour="analytics-halloffame">
-            <h3 id="hall-of-fame-heading" className={`${subheading} flex min-h-11 items-center px-2`}>Hall of fame</h3>
+            <h3 id="hall-of-fame-heading" className={partHeading}>Hall of fame</h3>
 
             {isLoading ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true" aria-label="Loading the hall of fame">
