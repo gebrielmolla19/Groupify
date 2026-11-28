@@ -10,6 +10,7 @@ import YouSection from "./YouSection";
 import AnalyticsRangeControl from "./AnalyticsRangeControl";
 import BetweenYouSection from "./BetweenYouSection";
 import SleepingOnSection from "./SleepingOnSection";
+import SongsSection from "./SongsSection";
 import { Sparkles, Activity, ArrowLeft, Zap } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useGroups } from "../../../hooks/useGroups";
@@ -117,6 +118,8 @@ export default function AnalyticsScreen() {
         <YouSection groupId={groupId} range={range} />
 
         <BetweenYouSection groupId={groupId} range={range} />
+
+        <SongsSection groupId={groupId} range={range} />
 
         <SleepingOnSection groupId={groupId} range={range} />
 
