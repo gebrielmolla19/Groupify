@@ -9,6 +9,7 @@ import { User, SpotifyDevice, Group, Share, Invite, UserStats, GroupSettings, Sp
 import { AnalyticsRange, BetweenYou, TasteGravityResponse, ViewerSummary, ViewerSummaryRange } from '../types/analytics';
 import type { SongsRange, SongsResponse } from '../types/analytics';
 import type { SongsSummary } from '../types/analytics';
+import type { GoldenHour, GoldenHourRange } from '../types/analytics';
 import { logger } from '../utils/logger';
 
 const TOKEN_STORAGE_KEY = 'groupify_token';
@@ -1253,6 +1254,26 @@ export const getSongs = async (
 
   if (!data.success) {
     throw new Error(data.message || 'Failed to fetch the songs');
+  }
+
+  return data.data;
+};
+
+/**
+ * Golden hour and group streak in Group Dynamics.
+ * @param timeZone - IANA zone the weekdays, hours and days are counted in
+ */
+export const getGoldenHour = async (
+  groupId: string,
+  range: GoldenHourRange,
+  timeZone: string
+): Promise<GoldenHour> => {
+  const params = new URLSearchParams({ range, tz: timeZone });
+  const response = await fetchWithAuth(`/analytics/${groupId}/golden-hour?${params}`);
+  const data = await response.json();
+
+  if (!data.success) {
+    throw new Error(data.message || 'Failed to fetch golden hour');
   }
 
   return data.data;
