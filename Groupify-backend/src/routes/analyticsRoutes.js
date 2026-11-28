@@ -62,5 +62,11 @@ router.get('/:id/song-journey', authMiddleware, (req, res, next) => {
   next();
 }, isGroupMember, AnalyticsController.getSongs);
 
+// Golden hour and group streak: when in the week the group shares and listens
+router.get('/:id/golden-hour', authMiddleware, (req, res, next) => {
+  req.params.groupId = req.params.id;
+  next();
+}, isGroupMember, AnalyticsController.getGoldenHour);
+
 module.exports = router;
 
