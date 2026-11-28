@@ -5,7 +5,9 @@ const {
   getViewerSummary,
   isValidTimeZone
 } = require('../services/viewerSummaryService');
+const { getBetweenYou } = require('../services/betweenYouService');
 const { getSongsSummary } = require('../services/songsSummaryService');
+const mongoose = require('mongoose');
 const logger = require('../utils/logger');
 
 // Hall of Fame periods; the page's shared range control offers the same three.
@@ -203,61 +205,6 @@ class AnalyticsController {
   }
 
   /**
-   * Get listener reflex radar profiles
-   * GET /api/v1/analytics/listener-reflex/radar?groupId=...&window=7d&mode=received
-   */
-  static async getListenerReflexRadar(req, res, next) {
-    try {
-      const { groupId } = req.query;
-      const { window = '30d', mode = 'received' } = req.query;
-
-      if (!groupId) {
-        logger.warn('[Analytics] Missing groupId for listener reflex radar', {
-          userId: req.userId
-        });
-
-        return res.status(400).json({
-          success: false,
-          message: 'groupId is required'
-        });
-      }
-
-      const validWindows = ['7d', '30d', 'all'];
-      if (!validWindows.includes(window)) {
-        return res.status(400).json({
-          success: false,
-          message: `Invalid window. Must be one of: ${validWindows.join(', ')}`
-        });
-      }
-
-      const validModes = ['received', 'shared'];
-      if (!validModes.includes(mode)) {
-        return res.status(400).json({
-          success: false,
-          message: `Invalid mode. Must be one of: ${validModes.join(', ')}`
-        });
-      }
-
-      const data = await AnalyticsService.computeListenerReflexRadar(groupId, window, mode);
-
-      logger.debug('[Analytics] Listener reflex radar computed', {
-        userId: req.userId,
-        userDisplayName: req.user?.displayName,
-        groupId,
-        window,
-        mode
-      });
-
-      res.json({
-        success: true,
-        data
-      });
-    } catch (error) {
-      next(error);
-    }
-  }
-
-  /**
    * Get AI-generated insights for analytics sections
    * GET /api/v1/analytics/:id/ai-insights?type=reflex&timeRange=30d&mode=received
    */
@@ -349,6 +296,36 @@ class AnalyticsController {
         groupId: id,
         range
       });
+
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  /**
+   * The "Between you" section of Group Dynamics: the viewer and the other members.
+   * GET /api/v1/analytics/:id/between?range=30d&member=<userId>
+   * `member` (optional) picks the other member for the pair view.
+   */
+  static async getBetweenYou(req, res, next) {
+    try {
+      const { id } = req.params;
+      const { range = '30d', member } = req.query;
+
+      if (!VIEWER_SUMMARY_RANGES.includes(range)) {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid range. Must be one of: ${VIEWER_SUMMARY_RANGES.join(', ')}`
+        });
+      }
+      if (member !== undefined && (typeof member !== 'string' || !mongoose.isValidObjectId(member))) {
+        return res.status(400).json({ success: false, message: 'Invalid member id.' });
+      }
+
+      const data = await getBetweenYou(id, req.group.members, req.userId, member, range);
+
+      logger.debug('[Analytics] Between you computed', { userId: req.userId, groupId: id, range });
 
       res.json({ success: true, data });
     } catch (error) {
